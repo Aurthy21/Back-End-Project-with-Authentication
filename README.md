@@ -446,9 +446,8 @@ npm i -D nodemon</code></pre>
 
 <hr />
 
-<h2>🗂️ Database Schema (ER Diagram)</h2>
+<h2>🗂️ Database Schema </h2>
 
 <p>The following diagram represents the data models and their relationships within the <strong>ECOM-OMA</strong> system.</p>
 
 <img width="927" height="769" alt="diagram" src="https://github.com/user-attachments/assets/91b20551-3f43-4631-858b-e5463e38aa5e" />
-
