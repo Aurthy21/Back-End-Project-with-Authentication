@@ -427,3 +427,71 @@ npm i -D nodemon</code></pre>
   "rating": 4,
   "message": "Updated review after using it for a week."
 }</code></pre>
+
+
+
+
+
+```mermaid
+erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o{ FEEDBACK : writes
+    USER ||--|| CART : has
+    
+    CATEGORY ||--o{ PRODUCT : contains
+
+    PRODUCT ||--o{ ORDER_ITEM : "is in"
+    PRODUCT ||--o{ CART_ITEM : "is in"
+    PRODUCT ||--o{ FEEDBACK : receives
+
+    ORDER ||--|{ ORDER_ITEM : includes
+
+    USER {
+        ObjectId _id PK
+        string username
+        string email
+        string password
+        string role "user|admin"
+        object address
+    }
+
+    CATEGORY {
+        ObjectId _id PK
+        string name
+        string description
+        boolean isActive
+    }
+
+    PRODUCT {
+        ObjectId _id PK
+        ObjectId categoryId FK
+        string name
+        number price
+        number stock
+        array images
+        boolean isAvailable
+    }
+
+    CART {
+        ObjectId _id PK
+        ObjectId userId FK
+        array items
+    }
+
+    ORDER {
+        ObjectId _id PK
+        ObjectId userId FK
+        object shippingAddress
+        string status
+        string paymentMethod
+        date createdAt
+    }
+
+    FEEDBACK {
+        ObjectId _id PK
+        ObjectId userId FK
+        ObjectId productId FK
+        number rating
+        string message
+    }
+```
