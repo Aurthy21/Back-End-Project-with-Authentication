@@ -428,69 +428,65 @@ npm i -D nodemon</code></pre>
   "message": "Updated review after using it for a week."
 }</code></pre>
 
+<br/>
+<hr/>
 
-
-
+<div align="center">
+  <h2>🗂️ Database Schema (ER Diagram)</h2>
+</div>
 
 ```mermaid
 erDiagram
     USER ||--o{ ORDER : places
     USER ||--o{ FEEDBACK : writes
-    USER ||--|| CART : has
+    USER ||--|| CART : owns
     
-    CATEGORY ||--o{ PRODUCT : contains
+    CATEGORY ||--o{ PRODUCT : categorizes
 
-    PRODUCT ||--o{ ORDER_ITEM : "is in"
-    PRODUCT ||--o{ CART_ITEM : "is in"
     PRODUCT ||--o{ FEEDBACK : receives
+    PRODUCT ||--o{ ORDER_ITEM : "included in"
+    PRODUCT ||--o{ CART_ITEM : "added to"
 
-    ORDER ||--|{ ORDER_ITEM : includes
+    ORDER ||--|{ ORDER_ITEM : contains
+    CART ||--o{ CART_ITEM : contains
 
     USER {
-        ObjectId _id PK
+        string _id PK
         string username
         string email
         string password
-        string role "user|admin"
+        string role
         object address
     }
 
+    PRODUCT {
+        string _id PK
+        string categoryId FK
+        string name
+        number price
+        number stock
+        array images
+    }
+
     CATEGORY {
-        ObjectId _id PK
+        string _id PK
         string name
         string description
         boolean isActive
     }
 
-    PRODUCT {
-        ObjectId _id PK
-        ObjectId categoryId FK
-        string name
-        number price
-        number stock
-        array images
-        boolean isAvailable
-    }
-
-    CART {
-        ObjectId _id PK
-        ObjectId userId FK
-        array items
-    }
-
     ORDER {
-        ObjectId _id PK
-        ObjectId userId FK
-        object shippingAddress
-        string status
+        string _id PK
+        string userId FK
+        string orderStatus
         string paymentMethod
-        date createdAt
+        object shippingAddress
     }
 
     FEEDBACK {
-        ObjectId _id PK
-        ObjectId userId FK
-        ObjectId productId FK
+        string _id PK
+        string userId FK
+        string productId FK
         number rating
         string message
     }
