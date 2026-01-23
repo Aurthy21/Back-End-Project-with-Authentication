@@ -431,11 +431,25 @@ npm i -D nodemon</code></pre>
 <br />
 <hr />
 
-## 🗂️ Database Schema (ER Diagram)
+<h2>📂 Project Structure</h2>
+<pre>
+.
+├── controllers/         # Business logic for each route
+├── middleware/          # Auth, Validation, and Rate Limiting
+├── models/              # Mongoose Schemas (User, Product, etc.)
+├── routers/             # Express Route definitions
+├── validators/          # Zod schema validation rules
+├── .env                 # Environment variables (Ignored by Git)
+├── index.js             # Main entry point
+└── package.json         # Dependencies and scripts
+</pre>
 
-The following diagram represents the data models and their relationships within the **ECOM-OMA** system.
+<hr />
 
-```mermaid
+<h2>🗂️ Database Schema (ER Diagram)</h2>
+
+<p>The following diagram represents the data models and their relationships within the <strong>ECOM-OMA</strong> system.</p>
+
 erDiagram
     USER ||--o{ ORDER : "places"
     USER ||--o{ FEEDBACK : "writes"
@@ -489,4 +503,3 @@ erDiagram
         number rating "1-5"
         string message
     }
-```
