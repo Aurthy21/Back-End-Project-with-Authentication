@@ -428,34 +428,33 @@ npm i -D nodemon</code></pre>
   "message": "Updated review after using it for a week."
 }</code></pre>
 
-<br/>
-<hr/>
+<br />
+<hr />
 
-<div align="center">
-  <h2>🗂️ Database Schema (ER Diagram)</h2>
-</div>
+## 🗂️ Database Schema (ER Diagram)
+
+The following diagram represents the data models and their relationships within the **ECOM-OMA** system.
 
 ```mermaid
 erDiagram
-    USER ||--o{ ORDER : places
-    USER ||--o{ FEEDBACK : writes
-    USER ||--|| CART : owns
+    USER ||--o{ ORDER : "places"
+    USER ||--o{ FEEDBACK : "writes"
+    USER ||--|| CART : "owns"
     
-    CATEGORY ||--o{ PRODUCT : categorizes
+    CATEGORY ||--o{ PRODUCT : "contains"
 
-    PRODUCT ||--o{ FEEDBACK : receives
-    PRODUCT ||--o{ ORDER_ITEM : "included in"
+    PRODUCT ||--o{ FEEDBACK : "receives"
+    PRODUCT ||--o{ ORDER_ITEM : "ordered in"
     PRODUCT ||--o{ CART_ITEM : "added to"
 
-    ORDER ||--|{ ORDER_ITEM : contains
-    CART ||--o{ CART_ITEM : contains
+    ORDER ||--|{ ORDER_ITEM : "consists of"
+    CART ||--o{ CART_ITEM : "manages"
 
     USER {
         string _id PK
         string username
         string email
-        string password
-        string role
+        string role "admin | user"
         object address
     }
 
@@ -487,7 +486,7 @@ erDiagram
         string _id PK
         string userId FK
         string productId FK
-        number rating
+        number rating "1-5"
         string message
     }
 ```
