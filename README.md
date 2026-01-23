@@ -450,56 +450,5 @@ npm i -D nodemon</code></pre>
 
 <p>The following diagram represents the data models and their relationships within the <strong>ECOM-OMA</strong> system.</p>
 
-erDiagram
-    USER ||--o{ ORDER : "places"
-    USER ||--o{ FEEDBACK : "writes"
-    USER ||--|| CART : "owns"
-    
-    CATEGORY ||--o{ PRODUCT : "contains"
+<img width="927" height="769" alt="diagram" src="https://github.com/user-attachments/assets/91b20551-3f43-4631-858b-e5463e38aa5e" />
 
-    PRODUCT ||--o{ FEEDBACK : "receives"
-    PRODUCT ||--o{ ORDER_ITEM : "ordered in"
-    PRODUCT ||--o{ CART_ITEM : "added to"
-
-    ORDER ||--|{ ORDER_ITEM : "consists of"
-    CART ||--o{ CART_ITEM : "manages"
-
-    USER {
-        string _id PK
-        string username
-        string email
-        string role "admin | user"
-        object address
-    }
-
-    PRODUCT {
-        string _id PK
-        string categoryId FK
-        string name
-        number price
-        number stock
-        array images
-    }
-
-    CATEGORY {
-        string _id PK
-        string name
-        string description
-        boolean isActive
-    }
-
-    ORDER {
-        string _id PK
-        string userId FK
-        string orderStatus
-        string paymentMethod
-        object shippingAddress
-    }
-
-    FEEDBACK {
-        string _id PK
-        string userId FK
-        string productId FK
-        number rating "1-5"
-        string message
-    }
